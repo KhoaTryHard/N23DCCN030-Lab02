@@ -1,23 +1,23 @@
 LAB 02 - MINI-DHT REGISTRY & MESSAGING - CLI
-Kết quả lượt chạy: .\reports\runs\20261228-175114-458439b4
+Kết quả lượt chạy: .\reports\runs\20261231-152755-d653f90b
 
 [prepare] Chuẩn bị cổng và dữ liệu ...
-  Python 3.12.10; TCP ports 39010-39014
+  Python 3.12.10; TCP ports 7101-7105
 [PASS] Chuẩn bị cổng và dữ liệu
 
 [ring] Khởi động 5 node và kiểm tra hội tụ ...
-  node-a PID=14168 ID=3636238992 predecessor=node-b successor=node-e fingers=32
-  node-b PID=2228 ID=3291379041 predecessor=node-d successor=node-a fingers=32
-  node-c PID=8964 ID=1505220508 predecessor=node-e successor=node-d fingers=32
-  node-d PID=25576 ID=3207109145 predecessor=node-c successor=node-b fingers=32
-  node-e PID=30508 ID=1289640431 predecessor=node-a successor=node-c fingers=32
+  node-a PID=6508 ID=3636238992 predecessor=node-b successor=node-e fingers=32
+  node-b PID=24304 ID=3291379041 predecessor=node-d successor=node-a fingers=32
+  node-c PID=20756 ID=1505220508 predecessor=node-e successor=node-d fingers=32
+  node-d PID=35880 ID=3207109145 predecessor=node-c successor=node-b fingers=32
+  node-e PID=15568 ID=1289640431 predecessor=node-a successor=node-c fingers=32
 [PASS] Khởi động 5 node và kiểm tra hội tụ
 
 [registry] Đăng ký và tra cứu tên ...
-[RPC SEND] client -> node-a | 80 bytes JSON | {"op":"RESOLVE","name":"node-c","request_id":"ebc703df3f6e4cfda909dc10ee92bb80"}
-[RPC RECV] node-a -> client | 3.764 ms | {"ok": true, "request_id": "ebc703df3f6e4cfda909dc10ee92bb80", "name": "node-c", "key": 999065345, "record": {"host": "127.0.0.1", "name": "node-c", "node_id": 1505220508, "port": 39012, "revision": 1}, "owner": {"name": "node-e", "node_id": 1289640431, "host": "127.0.0.1", "port": 39014, "revision": 1}, "trace": ["node-a"], "hops": 0, "record_reads": 3, "read_nodes": ["node-e", "node-c", "node-d"], "lookup_attempts": 1, "_rpc_count": 4, "rpc_count": 5}
-  node-c -> 127.0.0.1:39012; ID=1505220508; revision=1; owner=node-e
-  trace=node-a; hops=0; record_reads=3; RPC=5
+[RPC SEND] client -> node-b | 80 bytes JSON | {"op":"RESOLVE","name":"node-c","request_id":"ef1ec465357a4e07ae576eceeca665bd"}
+[RPC RECV] node-b -> client | 3.273 ms | {"ok": true, "request_id": "ef1ec465357a4e07ae576eceeca665bd", "name": "node-c", "key": 999065345, "record": {"host": "127.0.0.1", "name": "node-c", "node_id": 1505220508, "port": 7103, "revision": 1}, "owner": {"name": "node-e", "node_id": 1289640431, "host": "127.0.0.1", "port": 7105, "revision": 1}, "trace": ["node-b", "node-a"], "hops": 1, "record_reads": 3, "read_nodes": ["node-e", "node-c", "node-d"], "lookup_attempts": 1, "_rpc_count": 5, "rpc_count": 6}
+  node-c -> 127.0.0.1:7103; ID=1505220508; revision=1; owner=node-e
+  trace=node-b -> node-a; hops=1; record_reads=3; RPC=6
 [PASS] Đăng ký và tra cứu tên
 
 [cleanup] Dọn các tiến trình của lượt demo ...
@@ -28,5 +28,5 @@ KẾT QUẢ RPC: PASS
   [PASS] Khởi động 5 node và kiểm tra hội tụ
   [PASS] Đăng ký và tra cứu tên
   [PASS] Dọn các tiến trình của lượt demo
-Bằng chứng: .\reports\runs\20261228-175114-458439b4\demo.json
-Nhật ký: .\reports\runs\20261228-175114-458439b4\run.log
+Bằng chứng: .\reports\runs\20261231-152755-d653f90b\demo.json
+Nhật ký: .\reports\runs\20261231-152755-d653f90b\run.log

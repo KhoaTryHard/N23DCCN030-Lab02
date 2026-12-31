@@ -1,0 +1,77 @@
+LAB 02 - MINI-DHT REGISTRY & MESSAGING - CLI
+Kết quả lượt chạy: .\reports\runs\20261231-152806-3666122f
+
+[prepare] Chuẩn bị cổng và dữ liệu ...
+  Python 3.12.10; TCP ports 7101-7105
+[PASS] Chuẩn bị cổng và dữ liệu
+
+[ring] Khởi động 5 node và kiểm tra hội tụ ...
+  node-a PID=35644 ID=3636238992 predecessor=node-b successor=node-e fingers=32
+  node-b PID=14020 ID=3291379041 predecessor=node-d successor=node-a fingers=32
+  node-c PID=6324 ID=1505220508 predecessor=node-e successor=node-d fingers=32
+  node-d PID=13888 ID=3207109145 predecessor=node-c successor=node-b fingers=32
+  node-e PID=39932 ID=1289640431 predecessor=node-a successor=node-c fingers=32
+[PASS] Khởi động 5 node và kiểm tra hội tụ
+
+[registry] Đăng ký và tra cứu tên ...
+  node-c -> 127.0.0.1:7103; ID=1505220508; revision=1; owner=node-e
+  trace=node-a; hops=0; record_reads=3; RPC=5
+[PASS] Đăng ký và tra cứu tên
+
+[messaging] Gửi tin, ACK và chống trùng ...
+  ACK message_id=20261231-152806-3666122f-initial
+  Gửi lại cùng ID: duplicate=true; inbox vẫn có 1 tin
+[PASS] Gửi tin, ACK và chống trùng
+
+[failure] Dừng owner registry và tiếp tục gửi tin ...
+  Dừng owner registry node-e; node-c vẫn hoạt động
+  ACK message_id=20261231-152806-3666122f-owner-offline
+  node-c -> 127.0.0.1:7103; ID=1505220508; revision=1; owner=node-c
+  trace=node-a; hops=0; record_reads=3; RPC=5
+[PASS] Dừng owner registry và tiếp tục gửi tin
+
+[relocation] Đổi IP, giữ identity và inbox ...
+  node-c -> 127.0.0.2:7103; ID=1505220508; revision=2; owner=node-e
+  trace=node-a; hops=0; record_reads=3; RPC=5
+  ACK message_id=20261231-152806-3666122f-new-ip
+  127.0.0.1 -> 127.0.0.2; ID giữ nguyên; inbox=3 tin
+[PASS] Đổi IP, giữ identity và inbox
+
+[benchmark] Benchmark finger và successor-only ...
+  TCP thật trong cùng event loop; hội tụ tự nhiên rồi tạm dừng maintenance.
+  Lượt  Node  Hop finger  Hop successor  Finger ms  Successor ms  Lookup ms  Lỗi
+  Đang chạy lượt 1/1, 4 node, 100 truy vấn/nhánh ...
+    nodes=4 converged in 5.7s
+    nodes=4 registry ready
+    nodes=4 measuring
+    nodes=4 measured 100/100 queries per branch
+     1     4       0.730          1.460      0.364         0.331      2.056    0
+  Đang chạy lượt 1/1, 8 node, 100 truy vấn/nhánh ...
+    nodes=8 converged in 9.8s
+    nodes=8 registry ready
+    nodes=8 measuring
+    nodes=8 measured 100/100 queries per branch
+     1     8       1.260          3.500      0.660         0.989      2.928    0
+  Đang chạy lượt 1/1, 16 node, 100 truy vấn/nhánh ...
+    nodes=16 converged in 18.2s
+    nodes=16 registry ready
+    nodes=16 measuring
+    nodes=16 measured 100/100 queries per branch
+     1    16       1.780          7.440      0.847         1.758      3.304    0
+[PASS] Benchmark finger và successor-only
+
+[cleanup] Dọn các tiến trình của lượt demo ...
+[PASS] Dọn các tiến trình của lượt demo
+
+KẾT QUẢ TOÀN LAB: PASS
+  [PASS] Chuẩn bị cổng và dữ liệu
+  [PASS] Khởi động 5 node và kiểm tra hội tụ
+  [PASS] Đăng ký và tra cứu tên
+  [PASS] Gửi tin, ACK và chống trùng
+  [PASS] Dừng owner registry và tiếp tục gửi tin
+  [PASS] Đổi IP, giữ identity và inbox
+  [PASS] Benchmark finger và successor-only
+  [PASS] Dọn các tiến trình của lượt demo
+Bằng chứng: .\reports\runs\20261231-152806-3666122f\demo.json
+Benchmark: .\reports\runs\20261231-152806-3666122f\benchmark.json
+Nhật ký: .\reports\runs\20261231-152806-3666122f\run.log

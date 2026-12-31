@@ -15,7 +15,7 @@ DhtClient → RPC request → seed._dispatch → resolve_name → Chord và regi
 
 ## Cách đọc trace (40%)
 
-Mở [trace thực tế](evidence/rpc-trace.txt). So sánh request_id ở RPC SEND và RPC RECV. Chỉ ra tên, seed tiếp nhận, owner và trường record.host/port so với địa chỉ node-c lúc khởi động. Trong ví dụ, node-a xác định ngay successor node-e là owner nên hops=0. Ba lần đọc record tại node-e, node-c và node-d vẫn phát sinh RPC. Số hop trên vòng khác số RPC vì RPC còn gồm cuộc gọi đến seed và đọc replica từ xa. Thời gian đo bằng perf_counter tại client bao gồm kết nối, gửi, chờ, nhận và đóng kênh. rpc_count là tổng do client tính sau khi nhận.
+Mở [trace thực tế](evidence/rpc-trace.txt). So sánh request_id ở RPC SEND và RPC RECV. Chỉ ra tên, seed tiếp nhận, owner và trường record.host/port so với địa chỉ node-c lúc khởi động. Trong ví dụ, client hỏi node-b. node-b chưa phải là node đứng ngay trước khóa nên hỏi tiếp node-a, và node-a xác định successor node-e là owner. Vì vậy trace là node-b → node-a và hops=1. Tổng cộng có 6 RPC: 1 từ client tới node-b, 1 từ node-b tới node-a, 1 lần hỏi owner danh sách node giữ bản sao và 3 lần đọc record tại node-e, node-c, node-d. Số hop trên vòng khác số RPC vì RPC còn gồm cuộc gọi đến seed và đọc replica từ xa. Thời gian đo bằng perf_counter tại client bao gồm kết nối, gửi, chờ, nhận và đóng kênh. rpc_count là tổng do client tính sau khi nhận.
 
 ## Kết luận và cách trình bày (20%)
 

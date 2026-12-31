@@ -196,7 +196,9 @@ class LabRun:
                 "registration lacks owner/replica ACK",
             )
             if self.args.rpc_demo:
-                seed = client.seeds[0]
+                # node-a giu khoang chua khoa cua node-c nen tra loi ngay (0 hop).
+                # Hoi qua node-b de trace co buoc chuyen tiep tren vong Chord.
+                seed = self.manager.refs["node-b"]
                 request = {"op": "RESOLVE", "name": ref.name, "request_id": uuid.uuid4().hex}
                 frame = encode_message(request)
                 self.say(f"[RPC SEND] client -> {seed.name} | {len(frame)-4} bytes JSON | "

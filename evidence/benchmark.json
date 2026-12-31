@@ -1,0 +1,137 @@
+[
+  {
+    "run": 1,
+    "nodes": 4,
+    "queries": 100,
+    "mode": "natural",
+    "convergence_seconds": 5.663197200017748,
+    "maintenance_paused": true,
+    "errors": 0,
+    "errors_by_branch": {
+      "finger": 0,
+      "successor_baseline": 0,
+      "resolve": 0
+    },
+    "error_rate": 0.0,
+    "finger": {
+      "samples": 100,
+      "avg_ms": 0.3638519995729439,
+      "p95_ms": 0.7123000104911625,
+      "avg_hops": 0.73,
+      "max_hops": 1,
+      "avg_rpc": 0.73,
+      "avg_record_reads": 0,
+      "max_record_reads": 0
+    },
+    "successor_baseline": {
+      "samples": 100,
+      "avg_ms": 0.33077700063586235,
+      "p95_ms": 0.8678000012878329,
+      "avg_hops": 1.46,
+      "max_hops": 3,
+      "avg_rpc": 1.46,
+      "avg_record_reads": 0,
+      "max_record_reads": 0
+    },
+    "resolve": {
+      "samples": 100,
+      "avg_ms": 2.056402002053801,
+      "p95_ms": 2.845999988494441,
+      "avg_hops": 0.77,
+      "max_hops": 1,
+      "avg_rpc": 4.74,
+      "avg_record_reads": 3,
+      "max_record_reads": 3
+    }
+  },
+  {
+    "run": 1,
+    "nodes": 8,
+    "queries": 100,
+    "mode": "natural",
+    "convergence_seconds": 9.813136999990093,
+    "maintenance_paused": true,
+    "errors": 0,
+    "errors_by_branch": {
+      "finger": 0,
+      "successor_baseline": 0,
+      "resolve": 0
+    },
+    "error_rate": 0.0,
+    "finger": {
+      "samples": 100,
+      "avg_ms": 0.660403001238592,
+      "p95_ms": 1.278800016734749,
+      "avg_hops": 1.26,
+      "max_hops": 3,
+      "avg_rpc": 1.26,
+      "avg_record_reads": 0,
+      "max_record_reads": 0
+    },
+    "successor_baseline": {
+      "samples": 100,
+      "avg_ms": 0.9887789998902008,
+      "p95_ms": 2.2709000040777028,
+      "avg_hops": 3.5,
+      "max_hops": 7,
+      "avg_rpc": 3.5,
+      "avg_record_reads": 0,
+      "max_record_reads": 0
+    },
+    "resolve": {
+      "samples": 100,
+      "avg_ms": 2.9279700020560995,
+      "p95_ms": 4.157599993050098,
+      "avg_hops": 1.24,
+      "max_hops": 2,
+      "avg_rpc": 5.72,
+      "avg_record_reads": 3,
+      "max_record_reads": 3
+    }
+  },
+  {
+    "run": 1,
+    "nodes": 16,
+    "queries": 100,
+    "mode": "natural",
+    "convergence_seconds": 18.205528999998933,
+    "maintenance_paused": true,
+    "errors": 0,
+    "errors_by_branch": {
+      "finger": 0,
+      "successor_baseline": 0,
+      "resolve": 0
+    },
+    "error_rate": 0.0,
+    "finger": {
+      "samples": 100,
+      "avg_ms": 0.8469369978411123,
+      "p95_ms": 1.5146000077947974,
+      "avg_hops": 1.78,
+      "max_hops": 3,
+      "avg_rpc": 1.78,
+      "avg_record_reads": 0,
+      "max_record_reads": 0
+    },
+    "successor_baseline": {
+      "samples": 100,
+      "avg_ms": 1.7578140005934983,
+      "p95_ms": 3.940599999623373,
+      "avg_hops": 7.44,
+      "max_hops": 15,
+      "avg_rpc": 7.44,
+      "avg_record_reads": 0,
+      "max_record_reads": 0
+    },
+    "resolve": {
+      "samples": 100,
+      "avg_ms": 3.3035929990001023,
+      "p95_ms": 4.902699991362169,
+      "avg_hops": 1.8,
+      "max_hops": 3,
+      "avg_rpc": 6.47,
+      "avg_record_reads": 3,
+      "max_record_reads": 3
+    }
+  }
+]

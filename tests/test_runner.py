@@ -77,6 +77,8 @@ class RunnerTests(unittest.TestCase):
             self.assertEqual(lookup["record"]["name"], "node-c")
             self.assertEqual(result.stdout.count(lookup["request_id"]), 2)
             self.assertIn("RESOLVE", result.stdout)
+            self.assertGreaterEqual(lookup["hops"], 1)
+            self.assertEqual(lookup["trace"][0], "node-b")
 
     def test_full_cli_workflow_and_repeated_run_with_occupied_default(self):
         with tempfile.TemporaryDirectory() as directory, socket.socket() as occupied:
